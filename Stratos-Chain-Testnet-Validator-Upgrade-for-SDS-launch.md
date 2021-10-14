@@ -185,8 +185,7 @@ Example
 ```bash
 curl -X POST https://faucet-test.thestratos.org/faucet/<your-wallet-address>
 
-# expected result looks like 
-# Successfully send 100000000000ustos to <your-wallet-address>
+
 ```
 Example: in your terminal,
 ```bash
