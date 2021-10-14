@@ -161,7 +161,7 @@ Example
 ```
 -->
 
-#### 5. Get test tokens from `faucet`(`https://faucet-test.thestratos.org/`)
+#### 6. Get test tokens from `faucet`(`https://faucet-test.thestratos.org/`)
 
 ```bash
 curl -X POST https://faucet-test.thestratos.org/faucet/<your-wallet-address>
@@ -179,7 +179,7 @@ Note:
 
 In default, `faucet` will send 100stos(100000000000ustos) to the given wallet address
 
-#### 6. Check your account balance
+#### 7. Check your account balance
 Note:
 
 Account balance is only available after your node has finished catching up with the blockchain. 
@@ -188,12 +188,12 @@ Account balance is only available after your node has finished catching up with 
 ./stchaincli query account <your address> --home ./
 ```
 
-#### 6. Check your node status
+#### 8. Check your node status
 ```bash
 ./stchaincli status --home ./
 ```
 
-#### 7. Try your first tx - `send`
+#### 9. Try your first tx - `send`
 
 ```bash
 ./stchaincli tx send <from address> <to address> <amount> --home ./ --keyring-backend test --chain-id test-chain-2 
