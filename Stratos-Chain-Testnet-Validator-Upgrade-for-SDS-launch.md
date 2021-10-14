@@ -1,4 +1,6 @@
-## Stratos-Chain-Testnet upgrading
+## Stratos-Chain-Testnet upgrading from v0.4.0 to v0.5.0
+Since this upgrade is introducing breaking changes in genesis setup for PoT module. we need to restart the validator using exported genesis from v0.4.0 testnet. 
+
 Please follow these steps to upgrade your Stratos-Chain Testnet
 
 #### 1. Backup and cleanup current blockchain data
@@ -33,7 +35,7 @@ wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/gen
 #### 3. Existing multiple nodes(optional)
 If you have multiple nodes, repeat Step 1 and Step 2 for each node.
 
-#### 4. Download the upgraded `stchaind` and `stchaincli` binary files
+#### 4. Download the updated `stchaind` and `stchaincli` binary files
 
 ```bash
 wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaincli
@@ -48,7 +50,7 @@ md5sum stchain*
 ## be20289c3b9f6a55e2b4a6f8536d4f35 stchaind
 ```
 
-##### 4.2 Replace `stchaincli` and `stchaind` binary files in `build` folder with these downloaded ones
+##### 4.2 Replace old `stchaincli` and `stchaind` binary files with these downloaded ones
 
 ##### 4.3 Add `execute` permission for these downloaded binary files
 ```bash
@@ -113,7 +115,7 @@ make build
 ```
 After this step, you should have the two binary files(`stchaincli` and `stchaind`)  in `build` folder.
 
-#### 2. Prepare the `genesis.json` and `config.toml` files
+#### 2. Prepare the `genesis.json` and `config.toml` files (skip all steps in 2.x if you already 
 
 ##### 2.1 Initialize the node
 ```bash
