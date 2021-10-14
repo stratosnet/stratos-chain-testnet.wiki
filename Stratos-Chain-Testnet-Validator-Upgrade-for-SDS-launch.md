@@ -195,12 +195,10 @@ Note:
  
 1 stos = 1000000000 ustos
 
-In default, `faucet` will send 100stos(100000000000ustos) to the given wallet address
+By default, `faucet` will send 100stos(100000000000ustos) to the given wallet address
 
 #### 7. Check your account balance
-Note:
-
-Account balance is only available after your node has finished catching up with the blockchain. 
+Note: Account balance is only available after your node has finished catching up with the blockchain. 
 
 ```bash
 ./stchaincli query account <your address> --home ./
