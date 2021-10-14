@@ -1,1 +1,294 @@
-TBA
+## Stratos-Chain-Testnet upgrading
+Please follow these steps to upgrade your Stratos-Chain Testnet
+
+#### 1. Backup and cleanup current blockchain data
+
+##### 1.1 Backup `data` folder
+
+```bash
+mkdir ./backups/data
+mv ./data/* ./backups/data/
+```
+
+##### 1.2 Create `priv_validator_state.json` file in `data` folder
+
+```bash
+ echo '{
+ "height": "0",
+  "round": "0",
+  "step": 0
+  }' \
+ > ./data/priv_validator_state.json
+```
+
+#### 2. Prepare `genesis.json` file
+
+##### 2.1 Download `genesis.json`
+```bash
+wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
+```
+
+##### 2.2 Replace`genesis.json` file in `config` folder with the downloaded one
+
+#### 3. Existing multiple nodes(optional)
+If you have multiple nodes, repeat Step 1 and Step 2 for each node.
+
+#### 4. Download the upgraded `stchaind` and `stchaincli` binary files
+
+```bash
+wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaincli
+wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaind
+```
+##### 4.1 Check the granularity
+```bash
+md5sum stchain*
+
+## expect output 
+## 7ffff1b4e1d71444be4a59149d198055 stchaincli
+## be20289c3b9f6a55e2b4a6f8536d4f35 stchaind
+```
+
+##### 4.2 Replace `stchaincli` and `stchaind` binary files in `build` folder with these downloaded ones
+
+##### 4.3 Add `execute` permission for these downloaded binary files
+```bash
+chmod +x stchaincli
+chmod +x stchaind
+```
+
+#### 5. Run your node
+
+```bash
+./stchaind start --home ./ 
+```
+Hereafter, the node will try to catch up with the blockchain to the latest block
+
+##### 5.1 Run the node in background
+```bash
+./stchaind start --home ./ 2>&1 >> chain.log &
+```
+
+## Run Stratos-Chain-Testnet from scratch
+Very similar steps you need to follow to run Stratos-Chain Testnet from scratch
+
+#### 0. Create user account(optional)
+It is recommended to create a separate user account to run your node
+```
+sudo adduser stratos --home /home/stratos
+```
+Once the user account is created successfully, login with `stratos` and proceed with installation steps in context of that user
+
+#### 1. Download the upgraded `stchaind` and `stchaincli` binary files
+
+#### 1.1 For linux amd64 users
+
+```bash
+wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaincli
+wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaind
+```
+##### Check the granularity
+```bash
+md5sum stchain*
+
+## expect output 
+## 7ffff1b4e1d71444be4a59149d198055 stchaincli
+## be20289c3b9f6a55e2b4a6f8536d4f35 stchaind
+```
+
+##### Add `execute` permission for these downloaded binary files
+```bash
+chmod +x stchaincli
+chmod +x stchaind
+```
+
+#### 1.2 For other users
+
+##### Be sure you have already got Go 1.15+ installed ([link](https://golang.org/doc/install)).
+
+```bash
+git clone https://github.com/stratosnet/stratos-chain.git
+cd stratos-chain
+git checkout v0.5.0
+make build
+```
+After this step, you should have the two binary files(`stchaincli` and `stchaind`)  in `build` folder.
+
+#### 2. Prepare the `genesis.json` and `config.toml` files
+
+##### 2.1 Initialize the node
+```bash
+./stchaind init --home ./  "<node name you prefer>"
+
+# ignore the output since you need to download the genesis file 
+```
+
+##### 2.2 Download the `genesis.json` and `config.toml` files
+```bash
+wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/genesis.json
+wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/config.toml
+```
+
+##### 2.3 Give your node a preferred display moniker in `config.toml` (optional if you don't want to become validator)
+```bash
+# A custom human readable name for this node
+moniker = "<node name you prefer>"
+```
+
+##### 2.4 Move the `config.toml` and `genesis.json` files to `config` folder
+```bash
+mv config.toml config/
+mv genesis.json config/
+```
+#### 3. run your node
+
+```bash
+./stchaind start --home ./ 
+```
+Hereafter, the node will try to catch up with the blockchain to the latest block
+
+##### 3.1 Run the node in background
+```bash
+./stchaind start --home ./ 2>&1 >> chain.log &
+```
+
+#### 4. Create your wallet account
+```bash
+./stchaincli keys add --hd-path "m/44'/606'/0'/0/0" --keyring-backend test --home ./ <wallet-name>
+```
+Example
+```bash
+./stchaincli keys add --hd-path "m/44'/606'/0'/0/0" --keyring-backend test --home ./ wallet1
+```
+
+
+#### 5. Get test tokens from `faucet`(`https://faucet-test.thestratos.org/`)
+
+```bash
+curl -X POST https://faucet-test.thestratos.org/faucet/<your-wallet-address>
+
+# expected result looks like 
+# Successfully send 100000000000ustos to <your-wallet-address>
+```
+Example: in your terminal,
+```bash
+curl -X POST https://faucet-test.thestratos.org/faucet/st1gwtcnptte6fpxck3f9xs45ufrru9sz2500edn8
+```
+Note:
+ 
+1 stos = 1000000000 ustos
+
+In default, `faucet` will send 100stos(100000000000ustos) to the given wallet address
+
+#### 6. Check your account balance
+Note:
+
+Account balance can only be available after your node has finished catching up with the blockchain. 
+
+```bash
+./stchaincli query account <your address> --home ./
+```
+
+#### 6. Check your node status
+```bash
+./stchaincli status --home ./
+```
+
+#### 7. Try your first tx - `send`
+
+```bash
+./stchaincli tx send <from address> <to address> <amount> --home ./ --keyring-backend test --chain-id test-chain-2 
+```
+
+<details>
+  <summary><b>Example</b></summary>
+
+Tx command:
+```shell
+    stchaincli tx send st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz  1000000ustos --home=./ --chain-id=test-chain-2 --keyring-backend=test --broadcast-mode=block --gas=auto
+```
+Output:
+
+```shell
+          ...
+          
+    confirm transaction before signing and broadcasting [y/N]: y
+    height: 0
+    txhash: 0BFC71FFAFCB4554A95586E7C63042698F5E1D1BD5443B09C36F6FC2C3FFA737
+    codespace: ""
+    code: 0
+    data: ""
+    rawlog: '[]'
+    logs: []
+    info: ""
+    gaswanted: 0
+    gasused: 0
+    tx: null
+    timestamp: ""
+```
+Check this tx:
+```shell
+root@3200b05c02b9:/stchaind# ./stchaincli query tx 0BFC71FFAFCB4554A95586E7C63042698F5E1D1BD5443B09C36F6FC2C3FFA737 --chain-id=test-chain-2
+    height: 9765
+    txhash: 0BFC71FFAFCB4554A95586E7C63042698F5E1D1BD5443B09C36F6FC2C3FFA737
+    codespace: ""
+    code: 0
+    data: ""
+    rawlog: '[{"msg_index":0,"log":"","events":[{"type":"message","attributes":[{"key":"action","value":"send"},{"key":"sender","value":"st1kuhyf59qvukk8r5manky062d6c66utvytm7az6"},{"key":"module","value":"bank"}]},{"type":"transfer","attributes":[{"key":"recipient","value":"st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz"},{"key":"sender","value":"st1kuhyf59qvukk8r5manky062d6c66utvytm7az6"},{"key":"amount","value":"1000000ustos"}]}]}]'
+    logs:
+    - msgindex: 0
+    log: ""
+    events:
+    - type: message
+    attributes:
+    - key: action
+    value: send
+    - key: sender
+    value: st1kuhyf59qvukk8r5manky062d6c66utvytm7az6
+    - key: module
+    value: bank
+    - type: transfer
+    attributes:
+    - key: recipient
+    value: st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz
+    - key: sender
+    value: st1kuhyf59qvukk8r5manky062d6c66utvytm7az6
+    - key: amount
+    value: 1000000ustos
+    info: ""
+    gaswanted: 200000
+    gasused: 64559
+    tx:
+    msg:
+    - from_address: st1kuhyf59qvukk8r5manky062d6c66utvytm7az6
+    to_address: st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz
+    amount:
+    - denom: ustos
+    amount: "1000000"
+    fee:
+    amount:
+    - denom: ustos
+    amount: "100"
+    gas: 200000
+    signatures:
+    - |
+    pubkey: stpub1addwnpepq0dx083vc4gn3f5quc2znpt4qx39cyxg52lu28fp2r2nnky7yaxsur40qny
+    signature: !!binary |
+    v1E4ABuErs6lHP6mjLLyUkOa0SqyV1cICHLwdzjWORRLiA1XGD1fWgbweLUNmI/XNBoBYp
+    YvodHGm3VRfg7C6A==
+    memo: ""
+    timestamp: "2021-07-13T17:42:14Z"
+```
+</details>
+
+#### 8. Useful links
+
+[How to connect Stratos Chain Testnet](https://github.com/stratosnet/stratos-chain-testnet)
+
+[Stratos Chain README](https://github.com/stratosnet/stratos-chain)
+
+[Stratos Chain `stchaincli` Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaincli%60-Commands)
+
+[Stratos Chain `stchaind` Commands](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-%60stchaind%60-Commands)
+
+[Stratos Chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
+
