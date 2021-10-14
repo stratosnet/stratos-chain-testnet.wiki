@@ -1,5 +1,5 @@
-## Stratos-Chain-Testnet upgrading from v0.4.0 to v0.5.0
-Since this upgrade is introducing breaking changes in genesis setup for PoT module. we need to restart the validator using exported genesis from v0.4.0 testnet. 
+## Stratos-Chain-Testnet upgrade from v0.4.0 to v0.5.0
+Since this upgrade is introducing major changes in genesis setup for PoT module. We need to restart the validator using exported genesis from v0.4.0 testnet. 
 
 Please follow these steps to upgrade your Stratos-Chain Testnet
 
@@ -59,7 +59,7 @@ chmod +x stchaincli
 chmod +x stchaind
 ```
 #### 4 Update binary -alternative
-##### 4.1 compile the binary with source code
+##### 4.1 Compile the binary with source code
 
 Make sure you have Go 1.15+ installed ([link](https://golang.org/doc/install)).
 ```bash
@@ -187,7 +187,7 @@ curl -X POST https://faucet-test.thestratos.org/faucet/<your-wallet-address>
 
 
 ```
-Example: in your terminal,
+For example: in your terminal,
 ```bash
 curl -X POST https://faucet-test.thestratos.org/faucet/st1gwtcnptte6fpxck3f9xs45ufrru9sz2500edn8
 ```
