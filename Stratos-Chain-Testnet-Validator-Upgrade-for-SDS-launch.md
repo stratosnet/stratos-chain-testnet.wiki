@@ -182,7 +182,7 @@ In default, `faucet` will send 100stos(100000000000ustos) to the given wallet ad
 #### 6. Check your account balance
 Note:
 
-Account balance can only be available after your node has finished catching up with the blockchain. 
+Account balance is only available after your node has finished catching up with the blockchain. 
 
 ```bash
 ./stchaincli query account <your address> --home ./
