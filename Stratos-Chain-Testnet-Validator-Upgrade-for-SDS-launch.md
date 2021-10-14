@@ -67,7 +67,7 @@ Hereafter, the node will try to catch up with the blockchain to the latest block
 ```bash
 ./stchaind start --home ./ 2>&1 >> chain.log &
 ```
-
+<!--
 ## Run Stratos-Chain-Testnet from scratch
 Very similar steps you need to follow to run Stratos-Chain Testnet from scratch
 
@@ -159,7 +159,7 @@ Example
 ```bash
 ./stchaincli keys add --hd-path "m/44'/606'/0'/0/0" --keyring-backend test --home ./ wallet1
 ```
-
+-->
 
 #### 5. Get test tokens from `faucet`(`https://faucet-test.thestratos.org/`)
 
