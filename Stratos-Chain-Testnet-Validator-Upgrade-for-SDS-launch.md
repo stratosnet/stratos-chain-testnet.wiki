@@ -35,7 +35,8 @@ wget https://raw.githubusercontent.com/stratosnet/stratos-chain-testnet/main/gen
 #### 3. Existing multiple nodes(optional)
 If you have multiple nodes, repeat Step 1 and Step 2 for each node.
 
-#### 4. Download the updated `stchaind` and `stchaincli` binary files
+#### 4. Update binary
+Download the updated `stchaind` and `stchaincli` binary files
 
 ```bash
 wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchaincli
@@ -57,6 +58,22 @@ md5sum stchain*
 chmod +x stchaincli
 chmod +x stchaind
 ```
+#### 4 Update binary -alternative
+##### 4.1 compile the binary with source code
+
+Make sure you have Go 1.15+ installed ([link](https://golang.org/doc/install)).
+```bash
+git clone https://github.com/stratosnet/stratos-chain.git
+cd stratos-chain
+git checkout v0.5.0
+
+# The binary can be found in ./build folder
+make build 
+
+#or install to default $GOPATH/bin
+make install 
+```
+
 
 #### 5. Run your node
 
@@ -282,7 +299,7 @@ root@3200b05c02b9:/stchaind# ./stchaincli query tx 0BFC71FFAFCB4554A95586E7C6304
 ```
 </details>
 
-#### 10. Useful links
+#### 8. Useful links
 
 [How to connect Stratos Chain Testnet](https://github.com/stratosnet/stratos-chain-testnet)
 
