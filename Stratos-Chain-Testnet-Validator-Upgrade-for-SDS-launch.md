@@ -47,8 +47,8 @@ wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchai
 md5sum stchain*
 
 ## expect output 
-## 7ffff1b4e1d71444be4a59149d198055 stchaincli
-## be20289c3b9f6a55e2b4a6f8536d4f35 stchaind
+## aded93fa2f1f4816375dcb425ec4ce42 stchaincli
+## 2d79092bd2096baa82879edc64c17294 stchaind
 ```
 
 ##### 4.2 Replace old `stchaincli` and `stchaind` binary files with these downloaded ones
@@ -110,8 +110,8 @@ wget https://github.com/stratosnet/stratos-chain/releases/download/v0.5.0/stchai
 md5sum stchain*
 
 ## expect output 
-## 7ffff1b4e1d71444be4a59149d198055 stchaincli
-## be20289c3b9f6a55e2b4a6f8536d4f35 stchaind
+## aded93fa2f1f4816375dcb425ec4ce42 stchaincli
+## 2d79092bd2096baa82879edc64c17294 stchaind
 ```
 
 ##### Add `execute` permission for these downloaded binary files
