@@ -282,7 +282,7 @@ root@3200b05c02b9:/stchaind# ./stchaincli query tx 0BFC71FFAFCB4554A95586E7C6304
 ```
 </details>
 
-#### 8. Useful links
+#### 10. Useful links
 
 [How to connect Stratos Chain Testnet](https://github.com/stratosnet/stratos-chain-testnet)
 
