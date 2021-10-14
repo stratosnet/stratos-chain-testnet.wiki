@@ -1,5 +1,5 @@
 ## Stratos-Chain-Testnet upgrade from v0.4.0 to v0.5.0
-Since this upgrade is introducing major changes in genesis setup for PoT module. We need to restart the validator using exported genesis from v0.4.0 testnet. 
+Since this upgrade is introducing major changes in genesis setup for PoT module. We need to restart the validator using exported genesis from v0.4.0 testnet.
 
 Please follow these steps to upgrade your Stratos-Chain Testnet
 
@@ -204,10 +204,83 @@ Note: Account balance is only available after your node has finished catching up
 ./stchaincli query account <your address> --home ./
 ```
 
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+root@2fb153d9009c:/stchaind# ./stchaincli query account st1gwtcnptte6fpxck3f9xs45ufrru9sz2500edn8 --home ./
+|
+  address: st1gwtcnptte6fpxck3f9xs45ufrru9sz2500edn8
+  coins:
+  - denom: ustos
+    amount: "49999999900000000"
+  public_key: stpub1addwnpepqd3x0rpxp6hrrmuwm25cz5yvuvaxmqgj9rfxqnu4pgpln7ytx9mrjz0pa3d
+  account_number: 0
+  sequence: 1
+```
+
+</details>
+
+<br>
+
 #### 8. Check your node status
 ```bash
 ./stchaincli status --home ./
 ```
+
+<details>
+  <summary><b>Example</b></summary>
+
+```shell
+root@4bed4f6fb8f9:/stchaind# ./stchaincli status --home ./
+```
+
+```json
+{
+  "node_info": {
+    "protocol_version": {
+      "p2p": "7",
+      "block": "10",
+      "app": "0"
+    },
+    "id": "65d5e80214b5239b7397830879998cd3065fab57",
+    "listen_addr": "tcp://0.0.0.0:26656",
+    "network": "test-chain-localnet",
+    "version": "0.33.9",
+    "channels": "4020212223303800",
+    "moniker": "node0",
+    "other": {
+      "tx_index": "on",
+      "rpc_address": "tcp://127.0.0.1:26657"
+    }
+  },
+  "sync_info": {
+    "latest_block_hash": "4F9E3AB72D578CC6153445CF7154E593360DF39B2BBB63317241B94CA89967E9",
+    "latest_app_hash": "3DA857CCF4D4F151E107BEC943C6A3A394D4B239F23B37091E7E33FE61B96AFB",
+    "latest_block_height": "361",
+    "latest_block_time": "2021-10-14T02:35:22.222386147Z",
+    "earliest_block_hash": "87AA89CB8FEF876C38BAE4F810D3CEA6249C0330E7CF0673464EEEE734A72400",
+    "earliest_app_hash": "",
+    "earliest_block_height": "1",
+    "earliest_block_time": "2021-09-29T21:48:00.612410904Z",
+    "catching_up": false
+  },
+  "validator_info": {
+    "address": "82B659FC939521E845E552DCE32BA29DA2EA8718",
+    "pub_key": {
+      "type": "tendermint/PubKeyEd25519",
+      "value": "O+naHHEZ5SexfhniH73WXhJiC83lLPjDiav40GfPp5M="
+    },
+    "voting_power": "100"
+  }
+}
+```
+
+</details>
+
+<br>
+
+
 
 #### 9. Try your first tx - `send`
 
@@ -220,7 +293,7 @@ Note: Account balance is only available after your node has finished catching up
 
 Tx command:
 ```shell
-    stchaincli tx send st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz  1000000ustos --home=./ --chain-id=test-chain-2 --keyring-backend=test --broadcast-mode=block --gas=auto
+./stchaincli tx send st1kuhyf59qvukk8r5manky062d6c66utvytm7az6 st1m4f4hnyfhpaeqlcgv7lfhgzjwmrvfeggwnpygz  1000000ustos --home=./ --chain-id=test-chain-2 --keyring-backend=test --broadcast-mode=block --gas=auto
 ```
 Output:
 
