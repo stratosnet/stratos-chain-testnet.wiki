@@ -126,9 +126,11 @@ curl -X POST https://faucet-test.thestratos.org/faucet/<钱包地址>
 ```bash
 curl -X POST https://faucet-test.thestratos.org/faucet/st1ef7u53xqgec6pd3uvna6zgtrqmkj5l89wrxzxm
 ```
-1 stos = 1000,000,000 ustos
-
-Faucet 默认发送 100stos = 100,000,000,000ustos 到提供的地址。
+注意：
+* 1 stos = 1000,000,000 ustos
+* Faucet 默认发送 100stos = 100,000,000,000ustos 到提供的地址。
+* 一小时内， 同一IP地址最多可发 3 个 `faucet` 请求给任意不同地址注资。
+* 一小时内， 最多可发 1 个 `faucet` 请求给同一地址注资。
 
 ### 查询账户余额
 
