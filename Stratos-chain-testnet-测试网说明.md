@@ -101,7 +101,7 @@ mv genesis.json config/
 
 [Stratos Chain REST APIs](https://github.com/stratosnet/stratos-chain/wiki/Stratos-Chain-REST-APIs)
 
-以下，我们仅对必须的操作进行说明。
+以下，我们仅对常用操作进行说明。
 
 ### 创建帐户
 
